@@ -1,0 +1,28 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# NetBeans / IDEs
+nbactions.xml
+nb-configuration.xml
+.nb-gradle/
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Seguridad / Llaves y variables de entorno locales (CRÍTICO)
+.env
+*.jks
+*.p12
+*.pem
+*.key
+*.crt
