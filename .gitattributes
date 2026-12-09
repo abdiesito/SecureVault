@@ -1,0 +1,3 @@
+vault/sistema/mapa-sistema.md merge=union
+vault/sistema/valores.md merge=union
+vault/archivo/*.pdf binary

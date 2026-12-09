@@ -26,3 +26,8 @@ Thumbs.db
 *.pem
 *.key
 *.crt
+
+# Obsidian y herramientas locales
+.autor
+**/.obsidian/workspace.json
+__pycache__/
