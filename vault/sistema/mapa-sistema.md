@@ -1,6 +1,6 @@
 ---
 generado: sí
-huella: 52b034fe8297baee0491a254398303b44443c3cd7b1100cd394092639baca852 / módulos=4 / paquetes=16 / tipos públicos=75 / tablas=5
+huella: f5117a0e72ec94f51c1ad299887c98e2321a4093e3d2fe9967c913eaa534680a / módulos=4 / paquetes=17 / tipos públicos=86 / tablas=5
 ---
 
 # Mapa del sistema
@@ -105,7 +105,19 @@ Dependencias directas declaradas en el módulo.
 - `mx.uv.fei.securevault:SecureVault-Protocolo`
 
 Fuentes Java y tipos públicos.
+- main · `mx.uv.fei.securevault.consola` · `ConfiguracionProxy` · `SecureVault-Consola/src/main/java/mx/uv/fei/securevault/consola/ConfiguracionProxy.java`
+- main · `mx.uv.fei.securevault.consola` · `LectorTramaAcotada` · `SecureVault-Consola/src/main/java/mx/uv/fei/securevault/consola/LectorTramaAcotada.java`
+- main · `mx.uv.fei.securevault.consola` · `LimitadorTasaIp` · `SecureVault-Consola/src/main/java/mx/uv/fei/securevault/consola/LimitadorTasaIp.java`
 - main · `mx.uv.fei.securevault.consola` · `MainProxy` · `SecureVault-Consola/src/main/java/mx/uv/fei/securevault/consola/MainProxy.java`
+- main · `mx.uv.fei.securevault.consola` · `PuenteProxyCore` · `SecureVault-Consola/src/main/java/mx/uv/fei/securevault/consola/PuenteProxyCore.java`
+- main · `mx.uv.fei.securevault.consola` · `ServidorProxyTcp` · `SecureVault-Consola/src/main/java/mx/uv/fei/securevault/consola/ServidorProxyTcp.java`
+- test · `mx.uv.fei.securevault.consola` · `ConfiguracionProxyTest` · `SecureVault-Consola/src/test/java/mx/uv/fei/securevault/consola/ConfiguracionProxyTest.java`
+- test · `mx.uv.fei.securevault.consola` · `LectorTramaAcotadaTest` · `SecureVault-Consola/src/test/java/mx/uv/fei/securevault/consola/LectorTramaAcotadaTest.java`
+- test · `mx.uv.fei.securevault.consola` · `LimitadorTasaIpTest` · `SecureVault-Consola/src/test/java/mx/uv/fei/securevault/consola/LimitadorTasaIpTest.java`
+- test · `mx.uv.fei.securevault.consola` · `MainProxyTest` · `SecureVault-Consola/src/test/java/mx/uv/fei/securevault/consola/MainProxyTest.java`
+- test · `mx.uv.fei.securevault.consola` · `PuenteProxyCoreTest` · `SecureVault-Consola/src/test/java/mx/uv/fei/securevault/consola/PuenteProxyCoreTest.java`
+- test · `mx.uv.fei.securevault.consola` · `ServidorProxyTcpTest` · `SecureVault-Consola/src/test/java/mx/uv/fei/securevault/consola/ServidorProxyTcpTest.java`
+- test · `mx.uv.fei.securevault.consola` · sin tipos públicos · `SecureVault-Consola/src/test/java/mx/uv/fei/securevault/consola/SoporteProxy.java`
 
 ### SecureVault-Cliente
 

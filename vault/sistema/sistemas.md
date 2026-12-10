@@ -13,7 +13,7 @@ Comp3 (autor C) recibe el módulo base. `MainCliente` abre una ventana JavaFX de
 
 ## SecureVault-Consola
 
-Comp2 (autor B) recibe el módulo revertido a su estado base. `MainProxy` imprime un mensaje de arranque. El listener en 8443, el límite de tasa y el reenvío M2M quedan pendientes. [[contratos-proxy-fase-4]] conserva la referencia de la implementación revertida.
+`MainProxy` carga la configuración de entorno con `ConfiguracionProxy` y arranca `ServidorProxyTcp`. El listener usa `LimitadorTasaIp` y `LectorTramaAcotada` para limitar admisión, tamaño y tiempo de lectura. `PuenteProxyCore` descifra la petición, firma su reenvío y cifra la respuesta después de verificar su autenticidad y correlación. Los valores y el formato de despliegue están en [[contratos-proxy-fase-4]].
 
 ## SecureVault-Core
 
@@ -21,7 +21,7 @@ Comp2 (autor B) recibe el módulo revertido a su estado base. `MainProxy` imprim
 
 ## SecureVault-Protocolo
 
-El JAR interno contiene las primitivas de dominio, los objetos de memoria de un solo uso, los DTOs y los servicios de cifrado híbrido, HMAC M2M, firma RSA, JWT y verificación de la cadena de bitácora. Core ya usa los contratos y servicios compartidos. Queda pendiente su integración con Consola y Cliente. Su propósito y límites están en D-001a.
+El JAR interno contiene las primitivas de dominio, los objetos de memoria de un solo uso, los DTOs y los servicios de cifrado híbrido, HMAC M2M, firma RSA, JWT y verificación de la cadena de bitácora. Consola y Core ya usan los contratos y servicios compartidos. Queda pendiente su integración con el cliente JavaFX funcional. Su propósito y límites están en D-001a.
 
 ## MySQL
 
