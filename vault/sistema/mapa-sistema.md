@@ -1,6 +1,6 @@
 ---
 generado: sí
-huella: 92eb090fa4e05a1f1e076bf106cfabab39c68c3b820cf8ab2f795156de563d49 / módulos=4 / paquetes=3 / tipos públicos=3 / tablas=5
+huella: 52b034fe8297baee0491a254398303b44443c3cd7b1100cd394092639baca852 / módulos=4 / paquetes=16 / tipos públicos=75 / tablas=5
 ---
 
 # Mapa del sistema
@@ -14,16 +14,90 @@ Dependencias directas declaradas en el módulo.
 - `junit:junit`
 
 Fuentes Java y tipos públicos.
-- Sin fuentes Java.
+- main · `mx.uv.fei.securevault.protocolo.cripto` · `AutenticadorM2M` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/cripto/AutenticadorM2M.java`
+- main · `mx.uv.fei.securevault.protocolo.cripto` · `CriptoHibrido` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/cripto/CriptoHibrido.java`
+- main · `mx.uv.fei.securevault.protocolo.cripto` · `EncadenadorBitacora` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/cripto/EncadenadorBitacora.java`
+- main · `mx.uv.fei.securevault.protocolo.cripto` · `FirmaDigitalRsa` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/cripto/FirmaDigitalRsa.java`
+- main · `mx.uv.fei.securevault.protocolo.cripto` · sin tipos públicos · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/cripto/HmacSha256.java`
+- main · `mx.uv.fei.securevault.protocolo.cripto` · sin tipos públicos · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/cripto/LlavesRsa.java`
+- main · `mx.uv.fei.securevault.protocolo.cripto` · `RegistroBitacora` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/cripto/RegistroBitacora.java`
+- main · `mx.uv.fei.securevault.protocolo.cripto` · sin tipos públicos · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/cripto/TextoCanonico.java`
+- main · `mx.uv.fei.securevault.protocolo.cripto` · `TokenJwtService` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/cripto/TokenJwtService.java`
+- main · `mx.uv.fei.securevault.protocolo.dominio` · `CuentaBeneficiario` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/dominio/CuentaBeneficiario.java`
+- main · `mx.uv.fei.securevault.protocolo.dominio` · `DescripcionOrden` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/dominio/DescripcionOrden.java`
+- main · `mx.uv.fei.securevault.protocolo.dominio` · `HashSha256` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/dominio/HashSha256.java`
+- main · `mx.uv.fei.securevault.protocolo.dominio` · `IdUsuario` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/dominio/IdUsuario.java`
+- main · `mx.uv.fei.securevault.protocolo.dominio` · `MontoOrden` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/dominio/MontoOrden.java`
+- main · `mx.uv.fei.securevault.protocolo.dominio` · `PinMfa` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/dominio/PinMfa.java`
+- main · `mx.uv.fei.securevault.protocolo.dominio` · `RolUsuario` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/dominio/RolUsuario.java`
+- main · `mx.uv.fei.securevault.protocolo.dominio` · `SecretoVolatil` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/dominio/SecretoVolatil.java`
+- main · `mx.uv.fei.securevault.protocolo.dominio` · `TokenAcceso` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/dominio/TokenAcceso.java`
+- main · `mx.uv.fei.securevault.protocolo.red` · `AccionProtocolo` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/red/AccionProtocolo.java`
+- main · `mx.uv.fei.securevault.protocolo.red` · `EnvoltorioClienteProxy` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/red/EnvoltorioClienteProxy.java`
+- main · `mx.uv.fei.securevault.protocolo.red` · `EnvoltorioProxyCore` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/red/EnvoltorioProxyCore.java`
+- main · `mx.uv.fei.securevault.protocolo.red` · `PeticionInterna` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/red/PeticionInterna.java`
+- main · `mx.uv.fei.securevault.protocolo.red` · `RespuestaServidor` · `SecureVault-Protocolo/src/main/java/mx/uv/fei/securevault/protocolo/red/RespuestaServidor.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · `AutenticadorM2MTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/AutenticadorM2MTest.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · `CriptoHibridoTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/CriptoHibridoTest.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · sin tipos públicos · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/CriptoTestFixtures.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · `EncadenadorBitacoraTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/EncadenadorBitacoraTest.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · `FirmaDigitalRsaTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/FirmaDigitalRsaTest.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · `HmacSha256Test` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/HmacSha256Test.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · `LlavesRsaTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/LlavesRsaTest.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · `RegistroBitacoraTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/RegistroBitacoraTest.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · `TextoCanonicoTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/TextoCanonicoTest.java`
+- test · `mx.uv.fei.securevault.protocolo.cripto` · `TokenJwtServiceTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/cripto/TokenJwtServiceTest.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · `CuentaBeneficiarioTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/CuentaBeneficiarioTest.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · `DescripcionOrdenTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/DescripcionOrdenTest.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · `HashSha256Test` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/HashSha256Test.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · `IdUsuarioTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/IdUsuarioTest.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · sin tipos públicos · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/MemoriaTestFixtures.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · `MontoOrdenTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/MontoOrdenTest.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · `PinMfaTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/PinMfaTest.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · `RolUsuarioTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/RolUsuarioTest.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · `SecretoVolatilTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/SecretoVolatilTest.java`
+- test · `mx.uv.fei.securevault.protocolo.dominio` · `TokenAccesoTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/dominio/TokenAccesoTest.java`
+- test · `mx.uv.fei.securevault.protocolo.red` · `AccionProtocoloTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/red/AccionProtocoloTest.java`
+- test · `mx.uv.fei.securevault.protocolo.red` · `EnvoltorioClienteProxyTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/red/EnvoltorioClienteProxyTest.java`
+- test · `mx.uv.fei.securevault.protocolo.red` · `EnvoltorioProxyCoreTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/red/EnvoltorioProxyCoreTest.java`
+- test · `mx.uv.fei.securevault.protocolo.red` · `PeticionInternaTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/red/PeticionInternaTest.java`
+- test · `mx.uv.fei.securevault.protocolo.red` · `RespuestaServidorTest` · `SecureVault-Protocolo/src/test/java/mx/uv/fei/securevault/protocolo/red/RespuestaServidorTest.java`
 
 ### SecureVault-Core
 
 Dependencias directas declaradas en el módulo.
+- `com.h2database:h2`
 - `com.mysql:mysql-connector-j`
 - `mx.uv.fei.securevault:SecureVault-Protocolo`
 
 Fuentes Java y tipos públicos.
 - main · `mx.uv.fei.securevault.core` · `MainCore` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/MainCore.java`
+- main · `mx.uv.fei.securevault.core.persistencia` · `BitacoraRepositorio`, `Trabajo` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/persistencia/BitacoraRepositorio.java`
+- main · `mx.uv.fei.securevault.core.persistencia` · `CifradorRepositorios` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/persistencia/CifradorRepositorios.java`
+- main · `mx.uv.fei.securevault.core.persistencia` · `ConexionMySql` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/persistencia/ConexionMySql.java`
+- main · `mx.uv.fei.securevault.core.persistencia` · `OrdenRepositorio`, `Orden` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/persistencia/OrdenRepositorio.java`
+- main · `mx.uv.fei.securevault.core.persistencia` · `TokenRevocadoRepositorio` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/persistencia/TokenRevocadoRepositorio.java`
+- main · `mx.uv.fei.securevault.core.persistencia` · `UsuarioRepositorio`, `Usuario` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/persistencia/UsuarioRepositorio.java`
+- main · `mx.uv.fei.securevault.core.red` · `ManejadorPeticionProxy` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/red/ManejadorPeticionProxy.java`
+- main · `mx.uv.fei.securevault.core.red` · `ServidorCoreTcp` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/red/ServidorCoreTcp.java`
+- main · `mx.uv.fei.securevault.core.servicio` · `ServicioAuditoria` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/servicio/ServicioAuditoria.java`
+- main · `mx.uv.fei.securevault.core.servicio` · `ServicioAutenticacion` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/servicio/ServicioAutenticacion.java`
+- main · `mx.uv.fei.securevault.core.servicio` · `ServicioOrdenes` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/servicio/ServicioOrdenes.java`
+- test · `mx.uv.fei.securevault.core` · `CoreFixtures` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/CoreFixtures.java`
+- test · `mx.uv.fei.securevault.core` · `MainCoreTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/MainCoreTest.java`
+- test · `mx.uv.fei.securevault.core` · `PentestingControladoTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/PentestingControladoTest.java`
+- test · `mx.uv.fei.securevault.core.persistencia` · `BitacoraRepositorioTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/persistencia/BitacoraRepositorioTest.java`
+- test · `mx.uv.fei.securevault.core.persistencia` · `CifradorRepositoriosTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/persistencia/CifradorRepositoriosTest.java`
+- test · `mx.uv.fei.securevault.core.persistencia` · `ConexionMySqlTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/persistencia/ConexionMySqlTest.java`
+- test · `mx.uv.fei.securevault.core.persistencia` · `OrdenRepositorioTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/persistencia/OrdenRepositorioTest.java`
+- test · `mx.uv.fei.securevault.core.persistencia` · `TokenRevocadoRepositorioTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/persistencia/TokenRevocadoRepositorioTest.java`
+- test · `mx.uv.fei.securevault.core.persistencia` · `UsuarioRepositorioTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/persistencia/UsuarioRepositorioTest.java`
+- test · `mx.uv.fei.securevault.core.red` · `ManejadorPeticionProxyTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/red/ManejadorPeticionProxyTest.java`
+- test · `mx.uv.fei.securevault.core.red` · `ServidorCoreTcpTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/red/ServidorCoreTcpTest.java`
+- test · `mx.uv.fei.securevault.core.servicio` · `EntornoCoreTestFixtures` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/servicio/EntornoCoreTestFixtures.java`
+- test · `mx.uv.fei.securevault.core.servicio` · `ServicioAuditoriaTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/servicio/ServicioAuditoriaTest.java`
+- test · `mx.uv.fei.securevault.core.servicio` · `ServicioAutenticacionTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/servicio/ServicioAutenticacionTest.java`
+- test · `mx.uv.fei.securevault.core.servicio` · `ServicioOrdenesTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/servicio/ServicioOrdenesTest.java`
 
 ### SecureVault-Consola
 

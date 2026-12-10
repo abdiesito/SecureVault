@@ -3,7 +3,7 @@ tipo: decision
 id: D-001a
 fecha: 2026-12-09
 autor: abdi
-estado: propuesta
+estado: decidida
 tema: arquitectura
 ---
 
@@ -23,4 +23,4 @@ La ruta de despliegue sigue siendo Cliente → Proxy → Core → MySQL. El JAR 
 
 ## Atribución
 
-Uri Abdiel solicitó documentar el módulo que ya existe en Maven. Codex propuso el reparto interno de responsabilidades. Estado pendiente de confirmación explícita.
+Uri Abdiel (`abdi`) solicitó documentar el módulo que ya existe en Maven y aprobó oficialmente la decisión el 2026-12-09.

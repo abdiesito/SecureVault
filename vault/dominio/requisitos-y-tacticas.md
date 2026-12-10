@@ -5,7 +5,7 @@ contra: ProyectoFinal.pdf completo, incluida la Ilustración 1 de la p. 2, y POM
 
 # Requisitos y tácticas
 
-Fuente primaria [ProyectoFinal.pdf](../archivo/ProyectoFinal.pdf), Mtro. Ramón Gómez Romero. El objetivo de p. 1 es proteger de extremo a extremo un flujo crítico de órdenes en un entorno Zero Trust. Los ID son locales a SecureVault. Las decisiones de implementación propuestas y las suites previstas forman la base de la siguiente fase TDD. El contrato de los tipos está en [[modelo-dominio-y-contratos]].
+Fuente primaria [ProyectoFinal.pdf](../archivo/ProyectoFinal.pdf), Mtro. Ramón Gómez Romero. El objetivo de p. 1 es proteger de extremo a extremo un flujo crítico de órdenes en un entorno Zero Trust. Los ID son locales a SecureVault. Las decisiones de implementación y suites de esta matriz guían las fases TDD. [[ESTADO]] registra las suites ejecutadas. El contrato de los tipos está en [[modelo-dominio-y-contratos]].
 
 ## Requisitos funcionales
 
@@ -50,28 +50,30 @@ RF-06, RNF-01, RNF-03 y RNF-07 cruzan todos los casos. CU-06 hace explícito el 
 
 ## Matriz de trazabilidad
 
-Clases y suites propuestas. Los nombres de módulos corresponden a [[mapa-sistema]]. Una fila define el contrato que debe fallar primero en TDD.
+Clases y suites de diseño. El inventario actual se consulta en [[mapa-sistema]]. Una fila identifica los contratos que deben fallar primero en TDD.
+
+D-002a establece la convención obligatoria para todo el monorepo. Cada `NombreClase.java` en `src/main/java` tiene un `NombreClaseTest.java` dedicado en el mismo paquete, bajo `src/test/java` del mismo módulo. Cada prueba unitaria pertenece al archivo de su clase bajo prueba. En la matriz, una fila puede citar varias clases de prueba individuales cuando el requisito cruza varios componentes.
 
 | Requisito | CU | Módulo / clase | Suite de test TDD |
 |---|---|---|---|
-| RF-01 | CU-01 | SecureVault-Cliente / TecladoMfa y GestorLlaves; SecureVault-Core / AutenticadorMfa | TecladoMfaTest, GestorLlavesTest, AutenticadorMfaTest |
-| RF-02 | CU-02 | SecureVault-Core / RegistrarOrden; SecureVault-Protocolo / OrdenFinanciera | RegistrarOrdenTest, OrdenFinancieraTest |
-| RF-03 | CU-03 | SecureVault-Core / ConsultarPendientes; SecureVault-Protocolo / FirmaOrden | ConsultarPendientesTest, FirmaOrdenTest |
-| RF-04 | CU-04 | SecureVault-Core / ResolverOrden | ResolverOrdenTest |
-| RF-05 | CU-05 | SecureVault-Core / ConsultarBitacora y VerificadorBitacora | ConsultarBitacoraTest, VerificadorBitacoraTest |
-| RF-06 | CU-01–CU-06 | SecureVault-Consola / ReenviadorProxy; SecureVault-Core / EntradaProxy | ReenviadorProxyTest, EntradaProxyTest |
-| RF-07 | CU-02–CU-06 | SecureVault-Core / AutorizarPeticion y RevocarToken | AutorizarPeticionTest, RevocarTokenTest |
-| RF-08 | CU-02, CU-04–CU-06 | SecureVault-Core / RepositorioOrdenJdbc y BitacoraSeguridad | RepositorioOrdenJdbcTest, BitacoraSeguridadTest |
-| RNF-01 | CU-01–CU-06 | SecureVault-Protocolo / CifradoHibrido y EnvoltorioProxyCore | CifradoHibridoTest, EnvoltorioProxyCoreTest |
-| RNF-02 | CU-02, CU-04 | SecureVault-Core / CifradoEnReposo | CifradoEnReposoTest |
-| RNF-03 | CU-01–CU-06 | SecureVault-Protocolo / EnvoltorioProxyCore; SecureVault-Core / EntradaProxy | EnvoltorioProxyCoreTest, EntradaProxyTest |
-| RNF-04 | CU-01–CU-06 | SecureVault-Core / AutenticadorMfa y AutorizarPeticion; SecureVault-Protocolo / TokenAcceso | AutenticadorMfaTest, AutorizarPeticionTest, TokenAccesoTest |
-| RNF-05 | CU-01–CU-06 | SecureVault-Protocolo / primitivas de [[modelo-dominio-y-contratos]] | PrimitivasDominioTest |
-| RNF-06 | CU-01, CU-04 | SecureVault-Cliente / TecladoMfa; SecureVault-Protocolo / SecretoVolatil | TecladoMfaTest, SecretoVolatilTest |
-| RNF-07 | CU-01–CU-06 | SecureVault-Consola / LimitePeticiones y LectorTramas | LimitePeticionesTest, LectorTramasTest |
-| RNF-08 | CU-02–CU-04 | SecureVault-Protocolo / FirmaOrden; SecureVault-Core / ResolverOrden | FirmaOrdenTest, ResolverOrdenTest |
-| RNF-09 | CU-05 | SecureVault-Core / BitacoraSeguridad y VerificadorBitacora | BitacoraSeguridadTest, VerificadorBitacoraTest |
-| RNF-10 | CU-02–CU-06 | SecureVault-Core / repositorios JDBC; database / securevault.sql | RepositoriosJdbcTest, PrivilegiosJdbcIT |
+| RF-01 | CU-01 | SecureVault-Cliente / TecladoMfa y GestorLlaves; SecureVault-Core / ServicioAutenticacion | TecladoMfaTest, GestorLlavesTest, ServicioAutenticacionTest |
+| RF-02 | CU-02 | SecureVault-Core / ServicioOrdenes; SecureVault-Protocolo / OrdenFinanciera y FirmaDigitalRsa | ServicioOrdenesTest, OrdenFinancieraTest, FirmaDigitalRsaTest |
+| RF-03 | CU-03 | SecureVault-Core / ServicioOrdenes; SecureVault-Protocolo / FirmaDigitalRsa | ServicioOrdenesTest, FirmaDigitalRsaTest |
+| RF-04 | CU-04 | SecureVault-Core / ServicioOrdenes | ServicioOrdenesTest |
+| RF-05 | CU-05 | SecureVault-Core / ServicioAuditoria y BitacoraRepositorio | ServicioAuditoriaTest, BitacoraRepositorioTest, PentestingControladoTest |
+| RF-06 | CU-01–CU-06 | SecureVault-Consola / PuenteProxyCore y ServidorProxyTcp; SecureVault-Core / ServidorCoreTcp y ManejadorPeticionProxy; SecureVault-Protocolo / AccionProtocolo, PeticionInterna, RespuestaServidor y ambos envoltorios | PuenteProxyCoreTest, ServidorProxyTcpTest, ServidorCoreTcpTest, ManejadorPeticionProxyTest, AccionProtocoloTest, PeticionInternaTest, RespuestaServidorTest, EnvoltorioClienteProxyTest, EnvoltorioProxyCoreTest |
+| RF-07 | CU-02–CU-06 | SecureVault-Core / ServicioAutenticacion y TokenRevocadoRepositorio | ServicioAutenticacionTest, TokenRevocadoRepositorioTest |
+| RF-08 | CU-02, CU-04–CU-06 | SecureVault-Core / OrdenRepositorio, CifradorRepositorios y BitacoraRepositorio | OrdenRepositorioTest, CifradorRepositoriosTest, BitacoraRepositorioTest |
+| RNF-01 | CU-01–CU-06 | SecureVault-Protocolo / CriptoHibrido y ambos envoltorios; SecureVault-Consola / ServidorProxyTcp | CriptoHibridoTest, EnvoltorioClienteProxyTest, EnvoltorioProxyCoreTest, ServidorProxyTcpTest |
+| RNF-02 | CU-02, CU-04 | SecureVault-Core / CifradorRepositorios | CifradorRepositoriosTest |
+| RNF-03 | CU-01–CU-06 | SecureVault-Protocolo / AutenticadorM2M y EnvoltorioProxyCore; SecureVault-Core / ManejadorPeticionProxy; SecureVault-Consola / PuenteProxyCore | AutenticadorM2MTest, EnvoltorioProxyCoreTest, ManejadorPeticionProxyTest, PuenteProxyCoreTest |
+| RNF-04 | CU-01–CU-06 | SecureVault-Core / ServicioAutenticacion y ManejadorPeticionProxy; SecureVault-Protocolo / TokenJwtService y TokenAcceso | ServicioAutenticacionTest, ManejadorPeticionProxyTest, TokenJwtServiceTest, TokenAccesoTest, PentestingControladoTest |
+| RNF-05 | CU-01–CU-06 | SecureVault-Protocolo / primitivas de [[modelo-dominio-y-contratos]] | RolUsuarioTest, IdUsuarioTest, CuentaBeneficiarioTest, MontoOrdenTest, DescripcionOrdenTest, HashSha256Test |
+| RNF-06 | CU-01, CU-04 | SecureVault-Cliente / TecladoMfa; SecureVault-Protocolo / PinMfa y SecretoVolatil | TecladoMfaTest, PinMfaTest, SecretoVolatilTest |
+| RNF-07 | CU-01–CU-06 | SecureVault-Consola / LimitadorTasaIp y LectorTramaAcotada | LimitadorTasaIpTest, LectorTramaAcotadaTest |
+| RNF-08 | CU-02–CU-04 | SecureVault-Protocolo / FirmaDigitalRsa; SecureVault-Core / ServicioOrdenes | FirmaDigitalRsaTest, ServicioOrdenesTest, PentestingControladoTest |
+| RNF-09 | CU-05 | SecureVault-Protocolo / EncadenadorBitacora y RegistroBitacora; SecureVault-Core / BitacoraRepositorio y ServicioAuditoria | BitacoraRepositorioTest, ServicioAuditoriaTest, EncadenadorBitacoraTest, RegistroBitacoraTest, PentestingControladoTest |
+| RNF-10 | CU-02–CU-06 | SecureVault-Core / ConexionMySql y repositorios; database / securevault.sql | ConexionMySqlTest, UsuarioRepositorioTest, OrdenRepositorioTest, BitacoraRepositorioTest, TokenRevocadoRepositorioTest |
 
 ## Entregable A · Ingeniería de software
 
@@ -176,7 +178,7 @@ Evaluación preliminar del diseño según p. 4. Las debilidades son hipótesis d
 
 | Escenario del PDF | Evidencia de aceptación | Estado |
 |---|---|---|
-| Confidencialidad de tráfico | Captura del intercambio de prueba con datos sintéticos. Los valores protegidos no aparecen en claro y el destinatario legítimo completa la operación. | Pendiente de integración, RNF-01 |
+| Confidencialidad de tráfico | Captura del intercambio de prueba con datos sintéticos. Los valores protegidos no aparecen en claro y el destinatario legítimo completa la operación. | Verificado en socket local 8443 con Core de prueba. Evidencia del recorrido final pendiente, RNF-01 |
 | Integridad de bitácora | Captura del Auditor al verificar un juego de datos de prueba con una ruptura conocida. Debe indicar la primera secuencia incongruente. | Pendiente de integración, RNF-09 |
 | Integridad de token o firma | Salida del test con una entrada sintética de firma inválida, respuesta de rechazo y estado de negocio intacto. | Pendiente de integración, RNF-04 y RNF-08 |
 

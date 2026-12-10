@@ -1,11 +1,14 @@
 # Estado de SecureVault
 
-Fase 1 · 2026-12-09. Original de cinco páginas archivado. La trazabilidad y los contratos están documentados. El reactor Maven tiene cuatro módulos y JUnit 4.
+2026-12-09. D-001a, D-002a y D-003a están aprobadas. Los módulos implementados y verificados son **SecureVault-Protocolo** y **SecureVault-Core**. El JAR de Protocolo está instalado en Maven local.
 
-Cliente muestra una ventana JavaFX inicial. Proxy y Core imprimen mensajes de arranque. El JAR de Protocolo tiene POM y el script SQL define las cinco tablas y los permisos de la cuenta JDBC.
+Protocolo contiene primitivas, DTOs y servicios compartidos de criptografía. Core implementa persistencia JDBC cifrada, bitácora transaccional, MFA/TOTP, autorización, revocación JWT y listener M2M local en 9443. Una instancia temporal de MySQL 9.4 verificó TLS, el cifrado de orden y la detección de una ruptura de bitácora. [[contratos-core-fase-3]]
 
-Se verificó el reactor con JDK 8 y Surefire encontró cero pruebas. Una instancia temporal MySQL 9.4 ejecutó el esquema dos veces y confirmó los permisos esperados.
+- **Comp2 (autor B)** recibe SecureVault-Consola en su estado base. Su POM y `MainProxy` coinciden con el commit inicial del módulo. El Proxy queda pendiente de desarrollo.
+- **Comp3 (autor C)** recibe SecureVault-Cliente en su estado base, con una ventana JavaFX de demostración. Queda pendiente el cliente funcional.
 
-Las suites de la matriz están previstas para la fase TDD. Quedan por implementar los controles de autenticación, criptografía, persistencia, bitácora y ventanas funcionales, y generar las evidencias académicas de integración.
+`mvn clean test` con Liberica JDK 8 devolvió `BUILD SUCCESS` y aprobó 68 pruebas, 52 de Protocolo y 16 de Core. Consola y Cliente compilaron como módulos base.
 
-Lee [[requisitos-y-tacticas]], [[modelo-dominio-y-contratos]] y [[sistemas]].
+Quedan pendientes la integración de Consola y Cliente, el transporte confidencial entre hosts y las evidencias del recorrido completo. Los nonces M2M y el consumo del PIN se mantienen en memoria durante el proceso del Core. La cadena requiere anclaje externo para detectar un truncamiento válido de cola.
+
+Lee [[requisitos-y-tacticas]] y [[sistemas]].

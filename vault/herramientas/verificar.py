@@ -19,7 +19,7 @@ OBLIGATORIAS = {
 LIMITES = {"CLAUDE.md": 79, "ESTADO.md": 40}
 GUIAS = {"REGISTRO.md", "PREGUNTAS.md", "TAREAS.md"}
 ESTADOS = {
-    "decision": r"propuesta|decidida|reemplazada por D-\d{3,}[a-z]",
+    "decision": r"propuesta|aprobada|decidida|reemplazada por D-\d{3,}[a-z]",
     "pregunta": r"abierta",
     "tarea": r"pendiente|en curso",
 }
