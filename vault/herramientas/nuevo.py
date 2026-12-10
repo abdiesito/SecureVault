@@ -1,15 +1,39 @@
 """Crea registros sin sobrescribir notas existentes."""
 import argparse
-import fcntl
+from contextlib import contextmanager
 from datetime import date
 
 from registros import TIPOS, VAULT, autor_local, next_identifier, slugify
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
+    import msvcrt
 
 PLANTILLAS = {
     "decision": "## Contexto\n\n## Propuesta\n\n## Consecuencias\n",
     "pregunta": "## Pregunta\n\n## Evidencia\n",
     "tarea": "## Resultado esperado\n\n## Verificación\n",
 }
+
+
+@contextmanager
+def bloqueado(ruta):
+    """Mantiene un bloqueo exclusivo entre procesos."""
+    with ruta.open("a") as archivo:
+        if fcntl:
+            fcntl.flock(archivo, fcntl.LOCK_EX)  # se libera al cerrar
+            yield
+            return
+        # msvcrt bloquea bytes desde la posición actual.
+        archivo.seek(0)
+        msvcrt.locking(archivo.fileno(), msvcrt.LK_LOCK, 1)
+        try:
+            yield
+        finally:
+            archivo.seek(0)
+            msvcrt.locking(archivo.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def crear(args, autor, fecha):
@@ -36,7 +60,7 @@ def crear(args, autor, fecha):
             f"# {identificador} · {titulo}\n\n{PLANTILLAS[args.tipo]}"
         )
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    with ruta.open("x", encoding="utf-8") as nota:
+    with ruta.open("x", encoding="utf-8", newline="\n") as nota:
         nota.write(contenido)
     print(ruta.relative_to(VAULT))
 
@@ -56,8 +80,7 @@ def main():
         fecha = date.fromisoformat(args.fecha).isoformat()
         bloqueo = VAULT / "__pycache__" / "nuevo.lock"
         bloqueo.parent.mkdir(exist_ok=True)
-        with bloqueo.open("a") as archivo:
-            fcntl.flock(archivo, fcntl.LOCK_EX)
+        with bloqueado(bloqueo):
             crear(args, autor, fecha)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Error: {error}\n")

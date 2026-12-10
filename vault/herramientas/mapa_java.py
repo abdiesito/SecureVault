@@ -28,6 +28,11 @@ def valor(pom, clave):
     return pom.findtext(f"m:{clave}", default="", namespaces=NAMESPACE).strip()
 
 
+def orden(ruta):
+    """Ordena por los bytes de la ruta relativa POSIX en cualquier sistema."""
+    return ruta.relative_to(ROOT).as_posix().encode("utf-8")
+
+
 def inventario():
     padre = ROOT / "pom.xml"
     pom = ET.parse(padre)
@@ -53,7 +58,7 @@ def inventario():
         )
         fuentes = []
         for alcance in ("main", "test"):
-            for archivo in sorted((directorio / f"src/{alcance}/java").rglob("*.java")):
+            for archivo in sorted((directorio / f"src/{alcance}/java").rglob("*.java"), key=orden):
                 archivos.add(archivo)
                 codigo = JAVA_LITERALES.sub(" ", leer(archivo))
                 match = re.search(r"\bpackage\s+([\w.]+)\s*;", codigo)
@@ -68,9 +73,9 @@ def inventario():
     config["mysql.base"] = re.search(r"\bUSE\s+`?(\w+)`?\s*;", sql, re.I)[1]
     config["mysql.cuenta"] = re.search(r"\bCREATE USER IF NOT EXISTS ('[^']+'@'[^']+')", sql, re.I)[1]
     hash_sistema = hashlib.sha256()
-    for archivo in sorted(archivos):
+    for archivo in sorted(archivos, key=orden):
         nombre = archivo.relative_to(ROOT).as_posix().encode()
-        contenido = leer(archivo).encode()
+        contenido = archivo.read_bytes().replace(b"\r\n", b"\n")
         hash_sistema.update(nombre + b"\0" + hashlib.sha256(contenido).digest())
     huella = (
         f"{hash_sistema.hexdigest()} / módulos={len(modulos)} / paquetes={len(paquetes)}"
@@ -104,7 +109,7 @@ def notas(datos=None):
 def escribir_nota(ruta, contenido):
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", dir=ruta.parent, delete=False
+        mode="w", encoding="utf-8", newline="\n", dir=ruta.parent, delete=False
     ) as nota:
         temporal = Path(nota.name)
         nota.write(contenido)

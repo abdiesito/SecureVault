@@ -4,4 +4,4 @@
 |---|---|---|---|---|
 | abdi | a | Uri Abdiel | Sin registrar | Arquitectura, Core y Protocolo |
 | comp2 | b | Mar | Sin registrar | Proxy TCP |
-| comp3 | c | Por confirmar | Sin registrar | Por confirmar |
+| heyo | c | Heli Yosseline Arroyo Bonilla | COMPUTADORHELI | Cliente JavaFX |
