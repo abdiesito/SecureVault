@@ -2,7 +2,7 @@
 import argparse
 import re
 
-from registros import COLECCIONES, VAULT, cargar, leer
+from registros import COLECCIONES, VAULT, buscar_archivos, cargar, leer
 
 
 def inicio():
@@ -10,7 +10,7 @@ def inicio():
     mapa = leer(VAULT / "sistema/mapa-sistema.md")
     print("\n" + re.search(r"^huella: .+", mapa, re.MULTILINE).group())
     print("\n## Últimas bitácoras")
-    for ruta in sorted((VAULT / "bitacora").glob("*.md"), reverse=True)[:3]:
+    for ruta in sorted(buscar_archivos(VAULT / "bitacora", "*.md"), reverse=True)[:3]:
         print(leer(ruta).strip())
     print("\n## Tareas de ahora")
     for ruta, campos in cargar("tarea"):

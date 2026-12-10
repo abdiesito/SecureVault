@@ -6,7 +6,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from registros import ROOT, VAULT, leer
+from registros import ROOT, VAULT, buscar_archivos, leer
 
 NAMESPACE = {"m": "http://maven.apache.org/POM/4.0.0"}
 SQL = ROOT / "database/securevault.sql"
@@ -58,7 +58,8 @@ def inventario():
         )
         fuentes = []
         for alcance in ("main", "test"):
-            for archivo in sorted((directorio / f"src/{alcance}/java").rglob("*.java"), key=orden):
+            fuentes_java = buscar_archivos(directorio / f"src/{alcance}/java", "*.java", recursivo=True)
+            for archivo in sorted(fuentes_java, key=orden):
                 archivos.add(archivo)
                 codigo = JAVA_LITERALES.sub(" ", leer(archivo))
                 match = re.search(r"\bpackage\s+([\w.]+)\s*;", codigo)

@@ -1,6 +1,7 @@
 """Formato y acceso común a los registros del vault."""
 import re
 import unicodedata
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 VAULT = Path(__file__).resolve().parents[1]
@@ -16,6 +17,12 @@ ID = r"(?:D-\d{3,}|[QT]-\d{2,})[a-z]"
 
 def leer(ruta):
     return ruta.read_text(encoding="utf-8")
+
+
+def buscar_archivos(directorio, patron, *, recursivo=False):
+    """Selecciona archivos por nombre con la misma distinción de mayúsculas en todos los sistemas."""
+    buscar = directorio.rglob if recursivo else directorio.glob
+    return (ruta for ruta in buscar(patron) if fnmatchcase(ruta.name, patron) and ruta.is_file())
 
 
 def encabezado(contenido):
@@ -70,7 +77,7 @@ def slugify(titulo):
 
 def rutas(tipo):
     prefijo, carpeta, *_ = TIPOS[tipo]
-    return sorted((VAULT / carpeta).glob(f"{prefijo}-*.md"))
+    return sorted(buscar_archivos(VAULT / carpeta, f"{prefijo}-*.md"))
 
 
 def cargar(tipo):
@@ -82,7 +89,7 @@ def next_identifier(tipo, autor):
     prefijo, _, digitos, *_ = TIPOS[tipo]
     numeros = [int(campos["id"][2:-1]) for _, campos in cargar(tipo)]
     # Las bitácoras conservan los ID de preguntas y tareas cerradas.
-    for ruta in (VAULT / "bitacora").glob("*.md"):
+    for ruta in buscar_archivos(VAULT / "bitacora", "*.md"):
         numeros.extend(int(numero) for numero in re.findall(
             rf"\b{prefijo}-(\d{{{digitos},}})[a-z]\b", leer(ruta)
         ))

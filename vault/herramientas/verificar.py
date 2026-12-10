@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from mapa_java import inventario, notas
-from registros import ID, TIPOS, VAULT, autores, encabezado, leer, slugify
+from registros import ID, TIPOS, VAULT, autores, buscar_archivos, encabezado, leer, slugify
 
 OBLIGATORIAS = {
     "CLAUDE.md", "ESTADO.md", "AUTORES.md", "archivo/MANIFIESTO.md",
@@ -164,7 +164,8 @@ def validar_enlaces(ruta, contenido, disponibles, registros, config, errores):
 def verificar():
     errores = []
     contenidos = {
-        ruta.relative_to(VAULT): leer(ruta) for ruta in sorted(VAULT.rglob("*.md"))
+        ruta.relative_to(VAULT): leer(ruta)
+        for ruta in sorted(buscar_archivos(VAULT, "*.md", recursivo=True))
         if not any(parte.startswith(".") for parte in ruta.relative_to(VAULT).parts)
     }
     for nombre in sorted(OBLIGATORIAS - {ruta.as_posix() for ruta in contenidos}):
