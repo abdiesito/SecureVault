@@ -4,7 +4,7 @@
 
 Protocolo contiene primitivas, DTOs y servicios compartidos de criptografía. Core implementa persistencia JDBC cifrada, bitácora transaccional, MFA/TOTP, autorización, revocación JWT y listener M2M local en 9443. Una instancia temporal de MySQL 9.4 verificó TLS, el cifrado de orden y la detección de una ruptura de bitácora. [[contratos-core-fase-3]]
 
-- **Mar (comp2, autor B)** completó el proxy TCP. Consola limita conexiones por IP y tamaño de trama, abre el sobre híbrido y autentica la petición y respuesta M2M. [[contratos-proxy-fase-4]]
+- **Abdiel Mar (autor B)** completó el proxy TCP. Consola limita conexiones por IP y tamaño de trama, abre el sobre híbrido y autentica la petición y respuesta M2M. [[contratos-proxy-fase-4]]
 - **Comp3 (autor C)** recibe SecureVault-Cliente en su estado base, con una ventana JavaFX de demostración. Queda pendiente el cliente funcional.
 
 `mvn clean test` con Liberica JDK 8 Full aprobó 91 pruebas, 52 de Protocolo, 16 de Core y 23 de Consola. Cliente compiló. La captura local verificó el cifrado de ambas direcciones en el enlace de cliente. Una prueba con Core real confirmó el reenvío y la respuesta correlacionada.

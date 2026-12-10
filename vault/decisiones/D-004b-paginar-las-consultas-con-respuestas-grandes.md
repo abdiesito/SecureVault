@@ -2,7 +2,7 @@
 tipo: decision
 id: D-004b
 fecha: 2026-12-09
-autor: comp2
+autor: Mar
 estado: propuesta
 tema: proxy
 ---

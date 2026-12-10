@@ -34,6 +34,7 @@ def encabezado(contenido):
 
 def autores():
     resultado = {}
+    claves = set()
     letras = set()
     for linea in leer(VAULT / "AUTORES.md").splitlines():
         if not linea.startswith("|"):
@@ -44,11 +45,12 @@ def autores():
         if len(celdas) != 5 or not all(celdas):
             raise ValueError("fila incompleta en AUTORES.md")
         clave, letra = celdas[:2]
-        if not re.fullmatch(r"[a-z][a-z0-9_-]*", clave) or not re.fullmatch("[a-z]", letra):
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", clave) or not re.fullmatch("[a-z]", letra):
             raise ValueError(f"autor o letra inválidos: {clave}/{letra}")
-        if clave in resultado or letra in letras:
+        if clave.casefold() in claves or letra in letras:
             raise ValueError(f"autor o letra repetidos: {clave}/{letra}")
         resultado[clave] = letra
+        claves.add(clave.casefold())
         letras.add(letra)
     if not resultado:
         raise ValueError("AUTORES.md no contiene autores")
