@@ -1,0 +1,66 @@
+/* Estilo minimalista con contraste WCAG 2.1 AA (D-005c). */
+.root {
+    -sv-fondo: #ffffff;
+    -sv-texto: #1f1f1f;
+    -sv-primario: #0b57a4;
+    -sv-sobre-primario: #ffffff;
+    -sv-borde: #6b6f76;
+    -sv-foco: #b34700;
+    -sv-error: #a50e0e;
+    -fx-background-color: -sv-fondo;
+    -fx-background: -sv-fondo;
+    -fx-font-size: 14px;
+}
+
+.contenido {
+    -fx-padding: 24;
+    -fx-spacing: 12;
+}
+
+.label {
+    -fx-text-fill: -sv-texto;
+}
+
+.titulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.label.error {
+    -fx-text-fill: -sv-error;
+    -fx-font-weight: bold;
+}
+
+.button, .text-field, .list-view {
+    -fx-background-color: -sv-fondo;
+    -fx-background-radius: 4;
+    -fx-border-color: -sv-borde;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+}
+
+.button {
+    -fx-text-fill: -sv-texto;
+    -fx-min-height: 34;
+    -fx-min-width: 40;
+}
+
+.button:hover {
+    -fx-border-color: -sv-texto;
+}
+
+.button.primario {
+    -fx-background-color: -sv-primario;
+    -fx-border-color: -sv-primario;
+    -fx-text-fill: -sv-sobre-primario;
+}
+
+.button:focused, .button.primario:focused, .text-field:focused, .list-view:focused {
+    -fx-border-color: -sv-foco;
+    -fx-border-width: 3;
+}

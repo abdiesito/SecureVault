@@ -1,6 +1,6 @@
 ---
 generado: sí
-huella: c1679d8cc7552ba9598077bd64f3ba09a875ff34dfadc4ca92190b45c5f0839c / módulos=4 / paquetes=18 / tipos públicos=87 / tablas=5
+huella: 4163ae0ce44114a13bd1a33f0954e957e3518b14c8c665b19d39f1f01ae05ff8 / módulos=4 / paquetes=24 / tipos públicos=128 / tablas=5
 ---
 
 # Valores del sistema

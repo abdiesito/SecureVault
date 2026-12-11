@@ -1,6 +1,6 @@
 ---
 generado: sí
-huella: c1679d8cc7552ba9598077bd64f3ba09a875ff34dfadc4ca92190b45c5f0839c / módulos=4 / paquetes=18 / tipos públicos=87 / tablas=5
+huella: 4163ae0ce44114a13bd1a33f0954e957e3518b14c8c665b19d39f1f01ae05ff8 / módulos=4 / paquetes=24 / tipos públicos=128 / tablas=5
 ---
 
 # Mapa del sistema
@@ -126,7 +126,48 @@ Dependencias directas declaradas en el módulo.
 
 Fuentes Java y tipos públicos.
 - main · `mx.uv.fei.securevault.cliente` · `MainCliente` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/MainCliente.java`
+- main · `mx.uv.fei.securevault.cliente.controlador` · `ControladorAuditor` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/controlador/ControladorAuditor.java`
+- main · `mx.uv.fei.securevault.cliente.controlador` · `ControladorEncabezado` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/controlador/ControladorEncabezado.java`
+- main · `mx.uv.fei.securevault.cliente.controlador` · `ControladorLlave` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/controlador/ControladorLlave.java`
+- main · `mx.uv.fei.securevault.cliente.controlador` · `ControladorLogin` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/controlador/ControladorLogin.java`
+- main · `mx.uv.fei.securevault.cliente.controlador` · `ControladorOperador` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/controlador/ControladorOperador.java`
+- main · `mx.uv.fei.securevault.cliente.controlador` · `ControladorSupervisor` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/controlador/ControladorSupervisor.java`
+- main · `mx.uv.fei.securevault.cliente.controlador` · `Navegador` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/controlador/Navegador.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `CanalProxy`, `Canal`, `Rechazo` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/CanalProxy.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `CapturaSecreta` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/CapturaSecreta.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `GestorLlaves` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/GestorLlaves.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `RespaldoDocumento` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/RespaldoDocumento.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `ServicioAuditoria` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/ServicioAuditoria.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `ServicioOrdenes`, `Orden` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/ServicioOrdenes.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `ServicioSesion` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/ServicioSesion.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `SesionUsuario` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/SesionUsuario.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `SobreCore` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/SobreCore.java`
+- main · `mx.uv.fei.securevault.cliente.modelo` · `TecladoMfa` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/modelo/TecladoMfa.java`
+- main · `mx.uv.fei.securevault.cliente.vista` · `TecladoVirtual` · `SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/cliente/vista/TecladoVirtual.java`
+- test · `mx.uv.fei.securevault.cliente` · `FxDePrueba` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/FxDePrueba.java`
 - test · `mx.uv.fei.securevault.cliente` · `MainClienteTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/MainClienteTest.java`
+- test · `mx.uv.fei.securevault.cliente.controlador` · `ControladorAuditorTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/controlador/ControladorAuditorTest.java`
+- test · `mx.uv.fei.securevault.cliente.controlador` · `ControladorEncabezadoTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/controlador/ControladorEncabezadoTest.java`
+- test · `mx.uv.fei.securevault.cliente.controlador` · `ControladorLlaveTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/controlador/ControladorLlaveTest.java`
+- test · `mx.uv.fei.securevault.cliente.controlador` · `ControladorLoginTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/controlador/ControladorLoginTest.java`
+- test · `mx.uv.fei.securevault.cliente.controlador` · `ControladorOperadorTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/controlador/ControladorOperadorTest.java`
+- test · `mx.uv.fei.securevault.cliente.controlador` · `ControladorSupervisorTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/controlador/ControladorSupervisorTest.java`
+- test · `mx.uv.fei.securevault.cliente.controlador` · sin tipos públicos · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/controlador/EscenarioDePrueba.java`
+- test · `mx.uv.fei.securevault.cliente.controlador` · `NavegadorTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/controlador/NavegadorTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `CanalProxyTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/CanalProxyTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `CapturaSecretaTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/CapturaSecretaTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `GestorLlavesTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/GestorLlavesTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · sin tipos públicos · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/ModeloFixtures.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · sin tipos públicos · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/ProxyDePrueba.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `RespaldoDocumentoTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/RespaldoDocumentoTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `ServicioAuditoriaTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/ServicioAuditoriaTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `ServicioOrdenesTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/ServicioOrdenesTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `ServicioSesionTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/ServicioSesionTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `SesionUsuarioTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/SesionUsuarioTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `SobreCoreTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/SobreCoreTest.java`
+- test · `mx.uv.fei.securevault.cliente.modelo` · `TecladoMfaTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/modelo/TecladoMfaTest.java`
+- test · `mx.uv.fei.securevault.cliente.vista` · `EstiloTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/vista/EstiloTest.java`
+- test · `mx.uv.fei.securevault.cliente.vista` · `TecladoVirtualTest` · `SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/cliente/vista/TecladoVirtualTest.java`
 
 ## Tablas SQL
 
