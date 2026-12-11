@@ -11,4 +11,4 @@ El 2026-12-10, `mvn clean test` con Oracle JDK 8u202 aprobó 150 pruebas: 52 de 
 
 Quedan pendientes el recorrido manual en la interfaz con MySQL, el plazo de 3 s del Proxy hacia el Core, la revisión con lector de pantalla, D-006c, Q-01c, Q-02c y el transporte confidencial entre hosts. Los nonces M2M y el consumo del PIN se mantienen en memoria durante el proceso del Core. La cadena requiere anclaje externo para detectar un truncamiento válido de cola.
 
-Lee [[requisitos-y-tacticas]] y [[sistemas]].
+Lee [[requisitos-y-tacticas]] y [[sistemas]]. Los diagramas de la entrega están en [[diagramas-de-entrega]].
