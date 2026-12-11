@@ -1,6 +1,6 @@
 ---
 generado: sí
-huella: 0be33267b000bdaedb265e1ce5ee451c26479e31d588ba7885024b8da8c2269b / módulos=4 / paquetes=28 / tipos públicos=133 / tablas=5
+huella: 97c2a1e33c8e235d90a64621d4e486af67bc5d3294ef98b888ea11174e069813 / módulos=4 / paquetes=30 / tipos públicos=135 / tablas=5
 ---
 
 # Mapa del sistema
@@ -72,6 +72,7 @@ Dependencias directas declaradas en el módulo.
 
 Fuentes Java y tipos públicos.
 - main · `mx.uv.fei.securevault.core` · `MainCore` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/MainCore.java`
+- main · `mx.uv.fei.securevault.core.demo` · `GeneradorDemo` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/demo/GeneradorDemo.java`
 - main · `mx.uv.fei.securevault.core.persistencia` · `BitacoraRepositorio`, `Trabajo` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/persistencia/BitacoraRepositorio.java`
 - main · `mx.uv.fei.securevault.core.persistencia` · `CifradorRepositorios` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/persistencia/CifradorRepositorios.java`
 - main · `mx.uv.fei.securevault.core.persistencia` · `ConexionMySql` · `SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/persistencia/ConexionMySql.java`
@@ -86,6 +87,7 @@ Fuentes Java y tipos públicos.
 - test · `mx.uv.fei.securevault.core` · `CoreFixtures` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/CoreFixtures.java`
 - test · `mx.uv.fei.securevault.core` · `MainCoreTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/MainCoreTest.java`
 - test · `mx.uv.fei.securevault.core` · `PentestingControladoTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/PentestingControladoTest.java`
+- test · `mx.uv.fei.securevault.core.demo` · `GeneradorDemoTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/demo/GeneradorDemoTest.java`
 - test · `mx.uv.fei.securevault.core.persistencia` · `BitacoraRepositorioTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/persistencia/BitacoraRepositorioTest.java`
 - test · `mx.uv.fei.securevault.core.persistencia` · `CifradorRepositoriosTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/persistencia/CifradorRepositoriosTest.java`
 - test · `mx.uv.fei.securevault.core.persistencia` · `ConexionMySqlTest` · `SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/persistencia/ConexionMySqlTest.java`

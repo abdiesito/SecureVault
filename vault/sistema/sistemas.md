@@ -25,7 +25,7 @@ heyo (autor C). Modelo-Vista-Controlador según D-005c (RF-01 a RF-05, CU-01 a C
 
 ## SecureVault-Core
 
-`MainCore` configura el listener de loopback en 9443. El Core autentica el enlace M2M, aplica las políticas de dominio y persiste por JDBC con cifrado de los campos de orden y bitácora encadenada. Los acuerdos de integración están en [[contratos-core-fase-3]].
+`MainCore` configura el listener de loopback en 9443. El Core autentica el enlace M2M, aplica las políticas de dominio y persiste por JDBC con cifrado de los campos de orden y bitácora encadenada. Los acuerdos de integración están en [[contratos-core-fase-3]]. `core.demo.GeneradorDemo` prepara datos de demostración (D-009c).
 
 ## SecureVault-Protocolo
 
@@ -35,4 +35,4 @@ El JAR interno contiene las primitivas de dominio, los objetos de memoria de un 
 
 Modelo entidad-relación y relacional en [[modelo-de-datos]].
 
-El script declara el catálogo `roles`, las cuentas `usuarios`, las órdenes `ordenes`, las revocaciones `tokens_revocados` y la cadena `bitacora_seguridad`. El script inicializa los tres roles. Core utiliza JDBC con la cuenta de permisos granulares. El aprovisionamiento de cuentas operativas queda pendiente.
+El script declara el catálogo `roles`, las cuentas `usuarios`, las órdenes `ordenes`, las revocaciones `tokens_revocados` y la cadena `bitacora_seguridad`. El script inicializa los tres roles. Core utiliza JDBC con la cuenta de permisos granulares. Las cuentas de demostración se generan según D-009c; el aprovisionamiento operativo queda pendiente.
