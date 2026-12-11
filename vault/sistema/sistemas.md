@@ -11,9 +11,11 @@ Ruta física exclusiva Cliente JavaFX → Proxy de aplicación → Core → MySQ
 
 heyo (autor C). Modelo-Vista-Controlador según D-005c (RF-01 a RF-05, CU-01 a CU-06).
 
-- `cliente.modelo`: captura con teclas virtuales, llaves, `CanalProxy` (único destino de red, [[contratos-proxy-fase-4]]), sobres para el Core ([[contratos-core-fase-3]]) y servicios de sesión, órdenes y auditoría. Sin JavaFX.
-- Vista: FXML y `estilo.css` en `resources`, más el componente `TecladoVirtual`.
-- `cliente.controlador`: `Navegador` elige la pantalla por rol y cada controlador delega en el modelo. El rol del token solo elige la vista; el Core autoriza.
+- Nombres según D-007c.
+- `cliente.modelo.servicio`: `ComunicacionProxyService` (único destino de red, [[contratos-proxy-fase-4]]), `AutenticacionService`, `OrdenService` y `AuditoriaService`. `modelo.pojo`: `Sesion`, `Orden` y `RespaldoDocumento`.
+- `cliente.utilidades`: teclas, llaves, sobres para el Core ([[contratos-core-fase-3]]) y diálogos.
+- Vista: un FXML por función (inicio de sesión, cierre de sesión, carga de llave, registro, autorización y auditoría), `estilosSecureVault.css` y `TecladoVirtual`.
+- `cliente.controlador`: `Navegador` elige la pantalla por rol y cada `…FXMLController` delega en el modelo. El rol del token solo elige la vista; el Core autoriza.
 - Configuración: `SECUREVAULT_CLIENT_PROXY_PUBLIC_KEY` y `SECUREVAULT_CLIENT_CORE_LOGIN_PUBLIC_KEY` (X.509 DER Base64); `SECUREVAULT_CLIENT_PROXY_HOST` (127.0.0.1) y `SECUREVAULT_CLIENT_PROXY_PORT` (8443).
 - El respaldo admite 32 KiB y el detalle de una orden se pide al seleccionarla, por los límites del Proxy. La llave de firma sigue D-006c, aún propuesta.
 

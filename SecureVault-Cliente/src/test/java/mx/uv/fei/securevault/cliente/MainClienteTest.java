@@ -34,12 +34,12 @@ public class MainClienteTest {
         FxDePrueba.enFx(() -> {
             Parent[] raiz = new Parent[1];
             MainCliente.arrancar(entorno, nueva -> raiz[0] = nueva, null);
-            assertTrue(FxDePrueba.texto(raiz[0], "mensaje").contains("SECUREVAULT_CLIENT_PROXY_PUBLIC_KEY"));
+            assertTrue(FxDePrueba.texto(raiz[0], "lblMensaje").contains("SECUREVAULT_CLIENT_PROXY_PUBLIC_KEY"));
 
             entorno.put("SECUREVAULT_CLIENT_PROXY_PUBLIC_KEY", llave);
             entorno.put("SECUREVAULT_CLIENT_CORE_LOGIN_PUBLIC_KEY", llave);
             MainCliente.arrancar(entorno, nueva -> raiz[0] = nueva, null);
-            assertNotNull(FxDePrueba.buscar(raiz[0], "entrar"));
+            assertNotNull(FxDePrueba.buscar(raiz[0], "btnIngresar"));
             return null;
         });
     }

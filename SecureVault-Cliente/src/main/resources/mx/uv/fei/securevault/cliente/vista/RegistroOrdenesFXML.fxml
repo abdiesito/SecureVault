@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" stylesheets="@estilosSecureVault.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mx.uv.fei.securevault.cliente.controlador.RegistroOrdenesFXMLController">
+   <content>
+      <VBox fx:id="vbContenido" styleClass="contenido">
+         <children>
+            <fx:include source="CierreSesionFXML.fxml" />
+            <fx:include source="CargaLlaveFirmaFXML.fxml" />
+
+            <Label styleClass="subtitulo" text="Registrar orden de pago" />
+            <Label fx:id="lblCuenta" mnemonicParsing="true" text="_Cuenta beneficiaria (18 dígitos)" />
+            <TextField fx:id="tfCuentaDestino" maxWidth="320.0" />
+            <Label fx:id="lblMonto" mnemonicParsing="true" text="_Monto en pesos" />
+            <TextField fx:id="tfMonto" maxWidth="320.0" promptText="Ejemplo: 1500.50" />
+            <Label fx:id="lblDescripcion" mnemonicParsing="true" text="_Descripción (5 a 250 caracteres)" />
+            <TextField fx:id="tfDescripcion" />
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Button fx:id="btnElegirRespaldo" onAction="#handleBtnElegirRespaldo" text="Elegir respaldo (máximo 32 KiB)" />
+                  <Label fx:id="lblNombreRespaldo" text="Sin documento" />
+               </children>
+            </HBox>
+            <Label fx:id="lblAyuda" wrapText="true" />
+            <Button fx:id="btnRegistrar" onAction="#handleBtnRegistrar" styleClass="primario" text="Firmar y registrar" />
+            <Label fx:id="lblMensaje" wrapText="true" />
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label styleClass="subtitulo" text="Mis órdenes" />
+                  <Button fx:id="btnActualizar" onAction="#handleBtnActualizar" text="Actualizar" />
+               </children>
+            </HBox>
+            <Label fx:id="lblMensajeLista" wrapText="true" />
+            <ListView fx:id="lvOrdenes" accessibleText="Mis órdenes" prefHeight="150.0" />
+            <Label fx:id="lblDetalle" wrapText="true" />
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>

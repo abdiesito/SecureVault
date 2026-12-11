@@ -22,7 +22,7 @@ public class NavegadorTest {
     @Test
     public void cadaRolAbreSuPantalla() throws Exception {
         enFx(() -> {
-            String[][] casos = {{"OPERADOR", "registrar"}, {"AUTORIZADOR", "autorizar"}, {"AUDITOR", "verificar"}};
+            String[][] casos = {{"OPERADOR", "btnRegistrar"}, {"AUTORIZADOR", "btnAutorizar"}, {"AUDITOR", "btnVerificar"}};
             for (String[] caso : casos) {
                 EscenarioDePrueba escenario = new EscenarioDePrueba();
                 escenario.entrar(caso[0]);
@@ -61,7 +61,7 @@ public class NavegadorTest {
                     () -> escenario.navegador.auditoria().consultar(escenario.navegador.sesion()), nada -> { });
 
             assertNull(escenario.navegador.sesion());
-            assertTrue(texto(escenario.raiz, "mensaje").contains("Tu sesión terminó"));
+            assertTrue(texto(escenario.raiz, "lblMensaje").contains("Tu sesión terminó"));
             assertEquals(1, escenario.enviadas.size());
             return null;
         });

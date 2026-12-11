@@ -1,5 +1,7 @@
 package mx.uv.fei.securevault.cliente.vista;
 
+import mx.uv.fei.securevault.cliente.utilidades.CapturaSecreta;
+import mx.uv.fei.securevault.cliente.utilidades.TecladoMfa;
 import javafx.beans.property.ReadOnlyIntegerProperty;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.event.ActionEvent;
@@ -10,8 +12,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-import mx.uv.fei.securevault.cliente.modelo.CapturaSecreta;
-import mx.uv.fei.securevault.cliente.modelo.TecladoMfa;
 import mx.uv.fei.securevault.protocolo.dominio.PinMfa;
 
 /**

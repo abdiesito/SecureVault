@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import mx.uv.fei.securevault.cliente.vista.TecladoVirtual?>
+
+<ScrollPane fitToWidth="true" stylesheets="@estilosSecureVault.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mx.uv.fei.securevault.cliente.controlador.AutorizacionOrdenesFXMLController">
+   <content>
+      <VBox fx:id="vbContenido" styleClass="contenido">
+         <children>
+            <fx:include source="CierreSesionFXML.fxml" />
+            <fx:include source="CargaLlaveFirmaFXML.fxml" />
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Label styleClass="subtitulo" text="Órdenes pendientes" />
+                  <Button fx:id="btnActualizar" onAction="#handleBtnActualizar" text="Actualizar" />
+               </children>
+            </HBox>
+            <Label fx:id="lblMensajeLista" wrapText="true" />
+            <ListView fx:id="lvOrdenes" accessibleText="Órdenes pendientes" prefHeight="150.0" />
+            <Label fx:id="lblDetalle" wrapText="true" />
+            <TecladoVirtual fx:id="tvPin" etiqueta="PIN para resolver" />
+            <Label fx:id="lblAyuda" wrapText="true" />
+            <HBox spacing="12.0">
+               <children>
+                  <Button fx:id="btnAutorizar" onAction="#handleBtnAutorizar" styleClass="primario" text="Autorizar" />
+                  <Button fx:id="btnRechazar" onAction="#handleBtnRechazar" text="Rechazar" />
+               </children>
+            </HBox>
+            <Label fx:id="lblMensaje" wrapText="true" />
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>

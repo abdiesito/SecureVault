@@ -1,5 +1,10 @@
 package mx.uv.fei.securevault.cliente.controlador;
 
+import mx.uv.fei.securevault.cliente.modelo.pojo.Sesion;
+import mx.uv.fei.securevault.cliente.modelo.servicio.AuditoriaService;
+import mx.uv.fei.securevault.cliente.modelo.servicio.AutenticacionService;
+import mx.uv.fei.securevault.cliente.modelo.servicio.ComunicacionProxyService;
+import mx.uv.fei.securevault.cliente.modelo.servicio.OrdenService;
 import java.io.EOFException;
 import java.io.File;
 import java.io.IOException;
@@ -18,27 +23,22 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
-import mx.uv.fei.securevault.cliente.modelo.CanalProxy;
-import mx.uv.fei.securevault.cliente.modelo.ServicioAuditoria;
-import mx.uv.fei.securevault.cliente.modelo.ServicioOrdenes;
-import mx.uv.fei.securevault.cliente.modelo.ServicioSesion;
-import mx.uv.fei.securevault.cliente.modelo.SesionUsuario;
 
 /** Cambia de pantalla según la sesión y ejecuta las operaciones fuera del hilo de la interfaz. D-005c. */
 public final class Navegador {
 
-    private final ServicioSesion sesiones;
-    private final ServicioOrdenes ordenes;
-    private final ServicioAuditoria auditoria;
+    private final AutenticacionService sesiones;
+    private final OrdenService ordenes;
+    private final AuditoriaService auditoria;
     private final Executor trabajo;
     private final Executor interfaz;
     private final Consumer<Parent> mostrar;
     private final Predicate<String> confirmar;
     private final Function<String, File> elegirArchivo;
-    private SesionUsuario sesion;
+    private Sesion sesion;
     private ObjectProperty<PrivateKey> firma = new SimpleObjectProperty<>();
 
-    public Navegador(ServicioSesion sesiones, ServicioOrdenes ordenes, ServicioAuditoria auditoria,
+    public Navegador(AutenticacionService sesiones, OrdenService ordenes, AuditoriaService auditoria,
             Executor trabajo, Executor interfaz, Consumer<Parent> mostrar, Predicate<String> confirmar,
             Function<String, File> elegirArchivo) {
         this.sesiones = sesiones;
@@ -53,31 +53,31 @@ public final class Navegador {
 
     public Label mostrarLogin(String aviso) {
         olvidarSesion();
-        FXMLLoader cargador = cargar("login");
-        Label mensaje = (Label) cargador.getNamespace().get("mensaje");
+        FXMLLoader cargador = cargar("InicioSesionFXML");
+        Label mensaje = (Label) cargador.getNamespace().get("lblMensaje");
         mensaje.setText(aviso);
         mostrar.accept(cargador.getRoot());
         return mensaje;
     }
 
-    public void abrir(SesionUsuario nueva) {
+    public void abrir(Sesion nueva) {
         olvidarSesion();
         sesion = nueva;
         switch (nueva.getRol()) {
             case OPERADOR:
-                mostrar.accept(cargar("operador").getRoot());
+                mostrar.accept(cargar("RegistroOrdenesFXML").getRoot());
                 break;
             case AUTORIZADOR:
-                mostrar.accept(cargar("supervisor").getRoot());
+                mostrar.accept(cargar("AutorizacionOrdenesFXML").getRoot());
                 break;
             default:
-                mostrar.accept(cargar("auditor").getRoot());
+                mostrar.accept(cargar("AuditoriaBitacoraFXML").getRoot());
         }
     }
 
     /** Revoca el token y olvida la llave de firma, aunque el servidor no responda. */
     void salir() {
-        SesionUsuario saliente = sesion;
+        Sesion saliente = sesion;
         Label mensaje = mostrarLogin("Cerrando sesión…");
         trabajo.execute(() -> {
             String aviso = "Sesión cerrada.";
@@ -92,7 +92,7 @@ public final class Navegador {
     }
 
     <T> void ejecutar(Node bloqueo, Label mensaje, String enCurso, Callable<T> tarea, Consumer<T> alTerminar) {
-        SesionUsuario alEmpezar = sesion;
+        Sesion alEmpezar = sesion;
         Node foco = bloqueo.getScene() == null ? null : bloqueo.getScene().getFocusOwner();
         informar(mensaje, enCurso + "…", false);
         bloqueo.setDisable(true);
@@ -113,8 +113,8 @@ public final class Navegador {
                     }
                     reanudar(bloqueo, foco);
                     informar(mensaje, explicar(fallo), true);
-                    if (alEmpezar != null && fallo instanceof CanalProxy.Rechazo
-                            && ((CanalProxy.Rechazo) fallo).codigo() == 401) {
+                    if (alEmpezar != null && fallo instanceof ComunicacionProxyService.Rechazo
+                            && ((ComunicacionProxyService.Rechazo) fallo).codigo() == 401) {
                         mostrarLogin(explicar(fallo));
                     }
                 });
@@ -130,7 +130,7 @@ public final class Navegador {
         }
     }
 
-    SesionUsuario sesion() {
+    Sesion sesion() {
         return sesion;
     }
 
@@ -138,15 +138,15 @@ public final class Navegador {
         return firma;
     }
 
-    ServicioSesion sesiones() {
+    AutenticacionService sesiones() {
         return sesiones;
     }
 
-    ServicioOrdenes ordenes() {
+    OrdenService ordenes() {
         return ordenes;
     }
 
-    ServicioAuditoria auditoria() {
+    AuditoriaService auditoria() {
         return auditoria;
     }
 

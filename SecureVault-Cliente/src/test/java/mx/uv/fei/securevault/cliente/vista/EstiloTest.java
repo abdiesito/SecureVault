@@ -18,7 +18,7 @@ public class EstiloTest {
 
     private static Map<String, String> paleta() throws Exception {
         try (BufferedReader lector = new BufferedReader(new InputStreamReader(
-                EstiloTest.class.getResourceAsStream("estilo.css"), StandardCharsets.UTF_8))) {
+                EstiloTest.class.getResourceAsStream("estilosSecureVault.css"), StandardCharsets.UTF_8))) {
             Matcher color = Pattern.compile("(-sv-[a-z-]+):\\s*(#[0-9a-fA-F]{6});")
                     .matcher(lector.lines().collect(Collectors.joining("\n")));
             Map<String, String> colores = new HashMap<>();
