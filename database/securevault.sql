@@ -9,6 +9,10 @@ CREATE TABLE IF NOT EXISTS roles (
 CREATE TABLE IF NOT EXISTS usuarios (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     login VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+    nombre VARCHAR(80) NOT NULL,
+    apellido_paterno VARCHAR(80) NOT NULL,
+    apellido_materno VARCHAR(80),
+    correo VARCHAR(254) NOT NULL UNIQUE,
     rol_codigo VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     verificador_contrasena VARBINARY(255) NOT NULL,
     clave_publica_rsa VARBINARY(2048) NOT NULL,

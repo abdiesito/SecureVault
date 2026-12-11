@@ -13,7 +13,8 @@ public class OrdenRepositorioTest {
     @Test
     public void persisteCifradoYReconstruyeLosDatosOriginales() throws Exception {
         try (Connection c = base().getConnection()) {
-            ejecutar(c, "INSERT INTO usuarios VALUES (1,'operador','OPERADOR',X'01',X'02',X'03',TRUE)");
+            ejecutar(c, "INSERT INTO usuarios (id, login, rol_codigo, verificador_contrasena, clave_publica_rsa, secreto_mfa_cifrado, activo, nombre, apellido_paterno, correo)"
+                    + " VALUES (1,'operador','OPERADOR',X'01',X'02',X'03',TRUE,'Nombre','Apellido','operador@example.test')");
             OrdenRepositorio repositorio = new OrdenRepositorio(new CifradorRepositorios(CLAVE));
             UUID id = UUID.randomUUID();
             OrdenRepositorio.Orden orden = new OrdenRepositorio.Orden(id, new IdUsuario(1),

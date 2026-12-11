@@ -16,7 +16,8 @@ public class ServicioAuditoriaTest {
     public void limitaVerificacionAlRolAuditor() throws Exception {
         DataSource datos = base();
         try (Connection c = datos.getConnection()) {
-            ejecutar(c, "INSERT INTO usuarios VALUES (1,'auditor','AUDITOR',X'01',X'02',X'03',TRUE)");
+            ejecutar(c, "INSERT INTO usuarios (id, login, rol_codigo, verificador_contrasena, clave_publica_rsa, secreto_mfa_cifrado, activo, nombre, apellido_paterno, correo)"
+                    + " VALUES (1,'auditor','AUDITOR',X'01',X'02',X'03',TRUE,'Nombre','Apellido','auditor@example.test')");
         }
         BitacoraRepositorio bitacora = new BitacoraRepositorio(datos, RELOJ);
         ServicioAuditoria auditoria = new ServicioAuditoria(bitacora);

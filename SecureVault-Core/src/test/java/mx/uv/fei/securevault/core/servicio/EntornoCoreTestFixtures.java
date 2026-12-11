@@ -45,13 +45,15 @@ public final class EntornoCoreTestFixtures {
 
     private void insertar(int id, String login, String rol, PublicKey llave, byte[] verificador) throws Exception {
         try (Connection c = base.getConnection(); PreparedStatement p = c.prepareStatement(
-                "INSERT INTO usuarios VALUES (?, ?, ?, ?, ?, ?, TRUE)")) {
+                "INSERT INTO usuarios (id, login, rol_codigo, verificador_contrasena, clave_publica_rsa, secreto_mfa_cifrado, activo, nombre, apellido_paterno, correo)"
+                        + " VALUES (?, ?, ?, ?, ?, ?, TRUE, 'Nombre', 'Apellido', ?)")) {
             p.setInt(1, id);
             p.setString(2, login);
             p.setString(3, rol);
             p.setBytes(4, verificador);
             p.setBytes(5, llave.getEncoded());
             p.setBytes(6, cifrador.cifrar(CLAVE, "usuarios:" + id + ":mfa"));
+            p.setString(7, login + "@example.test");
             p.executeUpdate();
         }
     }

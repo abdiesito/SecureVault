@@ -33,4 +33,6 @@ El JAR interno contiene las primitivas de dominio, los objetos de memoria de un 
 
 ## MySQL
 
+Modelo entidad-relación y relacional en [[modelo-de-datos]].
+
 El script declara el catálogo `roles`, las cuentas `usuarios`, las órdenes `ordenes`, las revocaciones `tokens_revocados` y la cadena `bitacora_seguridad`. El script inicializa los tres roles. Core utiliza JDBC con la cuenta de permisos granulares. El aprovisionamiento de cuentas operativas queda pendiente.
